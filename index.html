@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harindra N — Personal Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary:   #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent:    #0ea5e9;
+      --dark:      #0f172a;
+      --dark2:     #1e293b;
+      --dark3:     #334155;
+      --text:      #f8fafc;
+      --muted:     #94a3b8;
+      --border:    rgba(255,255,255,0.08);
+      --card:      rgba(30,41,59,0.85);
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(37,99,235,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(14,165,233,0.12) 0%, transparent 60%),
+        linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      z-index: -1;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 5%;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 5% 4rem;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 5rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.3);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #60a5fa;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 .name { color: var(--text); display: block; }
+    h1 .role {
+      display: block;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: #60a5fa;
+      transform: translateY(-2px);
+    }
+
+    /* Profile image card */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .profile-img-wrap {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(37,99,235,0.4);
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ← Replace the src URL with your actual image URL */
+    .profile-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-img-placeholder {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .profile-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .profile-title {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .profile-socials {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-link {
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.25);
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .social-link:hover {
+      background: rgba(37,99,235,0.25);
+      transform: translateY(-2px);
+    }
+
+    /* ── Section base ── */
+    section { padding: 6rem 5%; }
+
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+      margin: 1rem 0 2.5rem;
+    }
+
+    /* ── About ── */
+    #about { background: rgba(30,41,59,0.3); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37,99,235,0.4);
+    }
+
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #60a5fa;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(37,99,235,0.35);
+      color: var(--text);
+      transform: translateY(-3px);
+    }
+
+    .skill-card:hover::after { transform: scaleX(1); }
+
+    /* ── Projects ── */
+    #projects { background: rgba(30,41,59,0.3); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(37,99,235,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .project-top {
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .project-body { padding: 1.75rem; }
+
+    .project-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.2);
+      color: #93c5fd;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #60a5fa;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s, color 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .project-link:hover { gap: 0.7rem; color: #93c5fd; }
+
+    /* ── Interests ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 1rem;
+    }
+
+    .interest-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      transition: all 0.25s;
+    }
+
+    .interest-card:hover {
+      border-color: rgba(37,99,235,0.35);
+      transform: translateY(-3px);
+    }
+
+    .interest-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(37,99,235,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .interest-icon svg {
+      width: 20px; height: 20px;
+      stroke: #60a5fa;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .interest-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    /* ── Contact ── */
+    #contact { background: rgba(30,41,59,0.3); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .contact-item:hover {
+      border-color: rgba(37,99,235,0.3);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(37,99,235,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 18px; height: 18px;
+      stroke: #60a5fa;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Info card */
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .info-card-top {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .info-card-body { padding: 1.75rem; }
+
+    .info-card-body h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.2px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-key { color: var(--muted); font-weight: 400; }
+    .info-val { color: var(--text); font-weight: 500; }
+    .info-val.online { color: #4ade80; font-weight: 600; }
+    .info-val a { color: #60a5fa; text-decoration: none; }
+    .info-val a:hover { text-decoration: underline; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5%;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    footer span { color: #60a5fa; font-weight: 500; }
+
+    /* ── Fade animations ── */
+    .fade {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .profile-card { max-width: 360px; margin: 0 auto; }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 4%; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.8rem; }
+      section { padding: 4.5rem 4%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <a href="https://portfolio-seven-olive-21.vercel.app/" class="nav-logo"> <span>Harindra N</span></a>
+  <ul class="nav-links">
+    <li><a href="https://docs.google.com/document/d/1VYAksFhKA6532cRAZkV8PKXIQectHc2x/edit?usp=drive_link&ouid=107760982500736162102&rtpof=true&sd=true">About</a></li>
+    <li><a href="https://www.linkedin.com/in/harindra-n-a8b3ba313">Connect</a></li>
+    <li><a href="https://github.com/harindragowda29">GitHub</a></li>
+    <li><a href="https://www.instagram.com/harindra.__gowda/">Socials</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="fade">
+      <div class="hero-badge">Available for Opportunities</div>
+      <h1>
+        <span class="name">Harindra N</span>
+        <span class="role">Java Developer & Data Analyst</span>
+      </h1>
+      <p class="hero-desc">
+        I am a motivated Information Science Engineering graduate from RR Institute of Technology with a CGPA of 8.71.
+
+My expertise includes Java, Python, SQL, Web Development, Data Analytics, Power BI, and Database Management.
+
+I enjoy developing software applications, solving technical problems, and working on data-driven projects.
+      <div class="hero-btns">
+        <a href="https://docs.google.com/document/d/1VYAksFhKA6532cRAZkV8PKXIQectHc2x/edit"
+   class="btn btn-primary"
+   target="https://docs.google.com/document/d/1VYAksFhKA6532cRAZkV8PKXIQectHc2x/edit?usp=drive_link&ouid=107760982500736162102&rtpof=true&sd=true">
+   Download Resume
+</a>
+        <a href="https://www.instagram.com/harindra.__gowda/" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+
+    <!-- Profile card with image -->
+    <div class="profile-card fade">
+      <div class="profile-img-wrap">
+        <img
+          src="hariproo.jpg"
+          alt="Harindra N"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+          
+        />
+        <div class="profile-img-placeholder" style="display:none">HN</div>
+      </div>
+      <div class="profile-name">Harindra N</div>
+      <div class="profile-title">B.E (ISE) graduate &bull; Java Developer &bull; Data Analyst  </div>
+      <div class="profile-socials">
+        <a href="https://github.com/harindragowda29" class="social-link" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/harindra-n-a8b3ba313" class="social-link" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <div class="fade">
+      <span class="section-tag">01 — About me</span>
+      <h2>Who I am</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid fade">
+      <div class="about-text">
+        <p>Hi, I'm <strong>Harindra N </strong>— an Information Science Engineering graduate passionate about software development, data analytics, and emerging technologies. I enjoy building<strong> web applications, working with databases, and transforming data </strong>into meaningful insights. With skills in Java, Python, SQL, HTML, CSS, JavaScript, and Power BI, I am actively seeking opportunities to start my career and contribute to impactful technology solutions.
+</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="stat-num">8.71</span>
+          <span class="stat-label">CGPA</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Internships</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">certifications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="fade">
+      <span class="section-tag">02 — Skills</span>
+      <h2>Technical Skills</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Technologies and tools I work with to build modern, responsive applications.</p>
+    </div>
+    <div class="skills-grid fade">
+      <div class="skill-card">Java</div>
+      <div class="skill-card">Python</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">SQL</div>
+      <div class="skill-card">C++</div>
+      <div class="skill-card">Power BI</div>
+      <div class="skill-card">Excel</div>
+      <div class="skill-card">GitHub</div>
+      <div class="skill-card">REST API</div>
+     <div  class="skill-card">Data Structures</div>
+     <div  class="skill-card">Flask</div>
+     <div  class="skill-card">CSS</div>
+     <div  class="skill-card">Bootstrap</div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="fade">
+      <span class="section-tag">03 — Projects</span>
+      <h2>What I have built</h2>
+      <div class="divider"></div>
+      <p class="section-sub">A selection of projects I have worked on — from AI-powered tools to frontend applications.</p>
+    </div>
+    <div class="projects-grid fade">
+
+<div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-num">Project 01</div>
+          <div class="project-title">AI Data Analyst Bot</div>
+          <p class="project-desc">Developed an AI-powered data analytics application that converts natural language queries into SQL statements, enabling users to interact with databases without writing complex queries. Integrated OpenAI API to generate intelligent insights, automated data retrieval, and interactive reporting features. Designed a user-friendly interface using Flask and implemented robust error handling to improve query accuracy and user experience.
+</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">OpenAPI</span>
+             <span class="tag">SQL</span>
+          </div>
+          <a href="https://ai-data-analyst-bot-2wntkg58jjg7f8jchqucxr.streamlit.app/" class="project-link" target="_blank">
+            Live Link &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-num">Project 02</div>
+          <div class="project-title">Task Manager Web Application</div>
+          <p class="project-desc">Built a web-based task management system that allows users to create, update, delete, and track daily tasks efficiently. Implemented CRUD operations with database integration for persistent storage and designed a responsive user interface to enhance usability. Utilized Flask for backend development and Git/GitHub for version control and project collaboration.
+</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">HTML</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+          <a href="https://github.com/harindragowda29/Taskmanager" class="project-link" target="_blank">
+             Link &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top"></div>
+        <div class="project-body">
+          <div class="project-num">Project 03</div>
+          <div class="project-title">Autonomous Agri-Bot (Major Project)</div>
+          <p class="project-desc">
+Designed and developed an IoT-based agricultural robot aimed at improving farming efficiency through automation and precision agriculture. Integrated sensors and the Blynk platform for real-time monitoring and control, enabling weed detection and automated farming operations. The project focused on reducing manual effort while increasing productivity through smart farming technologies.
+</p>
+          <div class="project-tags">
+            <span class="tag">Blynk</span>
+            <span class="tag">IOT</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Automation</span>
+          </div>
+          <a href="https://drive.google.com/file/d/1n6f8sZ05YNPDWiQtLAduhlBybG-m5i-u/view?usp=sharing" target="_blank">
+             Link &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section id="internship">
+  <div class="section-inner">
+
+    <span class="section-tag">04 — Experience</span>
+    <h2>Internship Experience</h2>
+
+    <div class="divider"></div>
+
+    <p class="section-sub">
+      Practical industry experience gained through data analytics, data processing,
+      and software development projects in a professional environment.
+    </p>
+
+    <div class="project-card">
+
+      <div class="project-top"></div>
+
+      <div class="project-body">
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:15px;">
+
+          <div>
+            <h3 class="project-title">
+              Data Science Intern
+            </h3>
+
+            <p style="color:#60a5fa;font-weight:600;">
+              TAKE IT SMART (OPC) PVT LTD
+            </p>
+          </div>
+
+          <div style="color:#94a3b8;">
+            2026
+          </div>
+
+        </div>
+
+        <p class="project-desc">
+          Worked on real-world data analytics and business intelligence projects,
+          focusing on data cleaning, preprocessing, exploratory data analysis,
+          visualization, and reporting. Collaborated with team members to develop
+          data-driven solutions and gained hands-on exposure to industry-standard
+          analytics workflows and software development practices.
+        </p>
+
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Data Cleaning</span>
+          <span class="tag">Visualization</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- Interests -->
+<section id="interests">
+  <div class="section-inner">
+    <div class="fade">
+      <span class="section-tag">04 — Areas of Interests</span>
+      <h2>What Drives Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="interests-grid fade">
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="interest-name">Java Development</div>
+        <p class="interest-desc">
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="interest-name">Artificial Intelligence</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="interest-name">software Development</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="interest-name">Data Analytics</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </div>
+        <div class="interest-name">Database Systems</div>
+      </div>
+      <div class="interest-card">
+        <div class="interest-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/></svg>
+        </div>
+        <div class="interest-name">Data Structures &amp; Algorithms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="fade">
+      <span class="section-tag">05 — Contact</span>
+      <h2>Let's connect</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid fade">
+      <div>
+        <p class="contact-desc">I am always open to new opportunities, collaborations, and conversations. Whether you have a project in mind or just want to say hello, feel free to reach out.</p>
+        <div class="contact-items">
+          <a href="mailto:kr.ashish535.hd@gmail.com" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">harindragowda29@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+919905574287" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Contact </div>
+              <div class="contact-value">+91 9945477713</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/harindra-n-a8b3ba313" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Linked/In</div>
+              <div class="contact-value">Harindra N</div>
+            </div>
+          </a>
+          <a href="https://github.com/harindragowda29" target="_blank" class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">harindragowda29</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-top"></div>
+        <div class="info-card-body">
+          <h4>Quick overview</h4>
+          <div class="info-row">
+            <span class="info-key">Name</span>
+            <span class="info-val">Harindra N</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Education Qualification</span>
+            <span class="info-val">B.E (ISE)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Location</span>
+            <span class="info-val">Bengaluru, India</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Focus areas</span>
+            <span class="info-val">Full stack &amp; Data Analysis</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">GitHub</span>
+            <span class="info-val"><a href="https://github.com/harindragowda29" target="_blank">harindragowda29</a></span>
+          </div>
+          
+          <div class="info-row">
+            <span class="info-key">Status</span>
+            <span class="info-val online">Open to work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed and built © <span>Harindra N</span> &mdash; 2026</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+  // Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? '#f8fafc' : '';
+    });
+  });
+</script>
+</body>
+</html>

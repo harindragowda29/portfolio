@@ -1,0 +1,72 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050816;
+    color:white;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.navbar{
+    background:rgba(0,0,0,.3);
+    backdrop-filter:blur(10px);
+}
+
+.navbar-brand{
+    color:#8b5cf6 !important;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:4rem;
+    font-weight:700;
+}
+
+.hero span{
+    color:#8b5cf6;
+}
+
+.hero h3{
+    margin:20px 0;
+    color:#94a3b8;
+}
+
+.profile-img{
+    width:350px;
+    height:350px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #8b5cf6;
+
+    box-shadow:
+    0 0 25px #8b5cf6,
+    0 0 50px #8b5cf6;
+}
+
+.btn-primary{
+    background:#8b5cf6;
+    border:none;
+}
+
+.glass-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+
+    backdrop-filter:blur(15px);
+
+    padding:30px;
+    border-radius:20px;
+}
